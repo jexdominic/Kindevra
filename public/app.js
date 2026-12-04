@@ -1,3 +1,4 @@
+import { saveMode, restoreMode, deleteMode, purgeExpired } from './visit-memory.js';
 import { LocalChat } from './local-chat.js';
 import { localBoundary } from './local-boundary.js';
 import { createSession, checkIn, suggestMood } from './session.js';
@@ -44,7 +45,40 @@ function addMessage(text, who = 'kindevra', source, label) {
   messages.append(article);
   article.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
-function reset() { localChat.clear(); cancelLocal(); localStatus.textContent=consent.checked?'Local conversation ready.':'Local conversation off. English is the default.';
+let memoryGeneration = 0;
+const memoryKey = document.querySelector('#style-key');
+const memoryStatus = document.querySelector('#memory-status');
+const memoryControls = ['save','restore','delete'].map(action => document.querySelector('#' + action + '-style'));
+try { purgeExpired(localStorage); } catch {}
+for (const button of memoryControls) button.onclick = async () => {
+  const generation = memoryGeneration;
+  memoryControls.forEach(control => control.disabled = true);
+  try {
+    if (button.id === 'save-style') {
+      const code = await saveMode(localStorage, session.preference);
+      if (generation !== memoryGeneration) { await deleteMode(localStorage, code); return; }
+      memoryKey.value = code;
+      memoryStatus.textContent = 'Style saved. Copy your key before leaving.';
+    } else if (button.id === 'restore-style') {
+      const mode = await restoreMode(localStorage, memoryKey.value.trim());
+      if (generation !== memoryGeneration) return;
+      cancelLocal();
+      session.preference = document.querySelector('#preference').value = mode;
+      memoryStatus.textContent = 'Support style restored.';
+    } else {
+      await deleteMode(localStorage, memoryKey.value.trim());
+      if (generation !== memoryGeneration) return;
+      memoryKey.value = '';
+      memoryStatus.textContent = 'Any saved style for this key has been removed.';
+    }
+  } catch {
+    if (generation === memoryGeneration) memoryStatus.textContent = 'Unable to access saved style. Check the key and browser storage.';
+  } finally { memoryControls.forEach(control => control.disabled = false); }
+};
+function reset() {
+  memoryGeneration++;
+  memoryKey.value = memoryStatus.textContent = '';
+ localChat.clear(); cancelLocal(); localStatus.textContent=consent.checked?'Local conversation ready.':'Local conversation off. English is the default.';
   profileUpdater.clear(session);
   messages.replaceChildren(); turn = 0;
   session = createSession(); pendingMood = null;
