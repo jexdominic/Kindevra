@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { validateChat } from './local-model.mjs';
 import { localBoundary } from './public/local-boundary.js';
-const files = Object.fromEntries(['app.js','support.js','belief-support.js','session.js','profile.js','local-boundary.js','local-chat.js','style.css'].map(name => ['/'+name,[name,name.endsWith('.css')?'text/css':'text/javascript']]));
+const files = Object.fromEntries(['app.js','support.js','belief-support.js','session.js','profile.js','local-boundary.js','local-chat.js','visit-memory.js','style.css'].map(name => ['/'+name,[name,name.endsWith('.css')?'text/css':'text/javascript']]));
 files['/'] = ['index.html','text/html'];
 export function createApp({generate = generateConversation} = {}) {
   let busy = false;

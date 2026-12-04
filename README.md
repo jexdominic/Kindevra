@@ -1,4 +1,6 @@
-# Kindevra
+# Kindevra · Optional Memory
+
+Open Save a support style for another visit, select your support style, then save. Keep the private key separately. Restore and delete require the key in the same browser and origin. Each record contains one encrypted support style with a seven-day expiry. The browser removes expired records the next time the app opens. This prototype uses possession of the key for access.
 
 A calm space for everyday mental wellness.
 
