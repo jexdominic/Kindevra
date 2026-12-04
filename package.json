@@ -6,10 +6,14 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test",
-    "check:knowledge": "node knowledge/check.mjs"
+    "check:knowledge": "node knowledge/check.mjs",
+    "test:browser": "playwright test"
   },
   "engines": {
     "node": ">=22"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
 }
