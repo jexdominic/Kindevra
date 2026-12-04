@@ -16,6 +16,8 @@ themePicker.addEventListener('change', applyTheme);
 applyTheme();
 const localChat = new LocalChat();
 const consent = document.querySelector('#local-consent');
+const historyConsent = document.querySelector('#model-history');
+historyConsent.addEventListener('change', () => { cancelLocal(); localChat.clear(); });
 const language = document.querySelector('#reply-language');
 const localStatus = document.querySelector('#local-status');
 let sending = false; let requestVersion = 0;
@@ -66,14 +68,14 @@ async function send(text) {
     const requestId=++requestVersion; sending=true;document.querySelector('.send').disabled=true;
     localStatus.textContent='Kindevra is preparing a reply…';
     try {
-      response=await localChat.reply(text,{language:language.value,preference:session.preference,exercisesPaused:session.exercisesPaused,...modelPreferences(session)});
+      response=await localChat.reply(text,{language:language.value,preference:session.preference,exercisesPaused:session.exercisesPaused,...modelPreferences(session)}, {includeHistory:historyConsent.checked});
       if(!response)return;
       localStatus.textContent=response.fallback?'Local reply withheld · Try again':response.generated?'Local model reply · May be inaccurate':'Scripted boundary response';
     } catch {localStatus.textContent='Local model did not respond. Try again or turn off local conversation.';return;}
     finally {if(requestId===requestVersion){sending=false;document.querySelector('.send').disabled=false;}}
   } else if(consent.checked) {
     if(response?.forgotten || response?.text.startsWith('Practice preferences forgotten'))localChat.clear();
-    else localChat.remember(text,response.text);
+    else if(historyConsent.checked) localChat.remember(text,response.text);
     localStatus.textContent='Scripted boundary response';
   }
   addMessage(response.text, 'kindevra', response.source, response.label);
