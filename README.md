@@ -1,4 +1,6 @@
-# Kindevra
+# Kindevra · Conversation Pilot
+
+Enable local conversation to try single-message replies. Select Include earlier messages to give the local model conversation history from that point onward. Changing that choice clears model history. The existing model setup and response review apply.
 
 A calm space for everyday mental wellness.
 
