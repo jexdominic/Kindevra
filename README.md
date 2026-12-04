@@ -1,4 +1,6 @@
-# Kindevra
+# Kindevra · Guided Practices
+
+Open Practice library and choose Start guided practice. Each card offers individual steps with Back, Next, Skip and Close. Grounding and thought practices accept optional feedback for this visit.
 
 A calm space for everyday mental wellness.
 

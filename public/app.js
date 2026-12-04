@@ -119,14 +119,58 @@ document.querySelector('#forget-mood').addEventListener('click', () => {
 document.querySelector('#urgent-text').textContent = urgentSupport;
 document.querySelector('#help').addEventListener('click', () => {cancelLocal();document.querySelector('#support-dialog').showModal();});
 document.querySelector('#close-support').addEventListener('click', () => document.querySelector('#support-dialog').close());
-Object.values(exercises).forEach(exercise => {
+const practiceSteps = {
+  grounding: ['Notice the support beneath your feet, if comfortable.', 'Name three things you can see.', 'Notice a nearby sound. What do you notice now?'],
+  thoughts: ['Bring a thought to mind, if you wish.', 'Try saying “I’m noticing the thought that…”', 'Name one small action that matters to you today.'],
+  support: ['Think about what has been difficult.', 'Consider how long it has been happening.', 'What would you hope to change with support?']
+};
+const guide = document.querySelector('#practice-guide');
+const stepText = guide.querySelector('p');
+const back = guide.querySelector('[data-back]');
+const advance = guide.querySelector('[data-next]');
+const skip = guide.querySelector('[data-skip]');
+const feedback = guide.querySelector('fieldset');
+let activePractice;
+let step;
+function renderStep() {
+  const steps = practiceSteps[activePractice];
+  const finished = step === steps.length;
+  stepText.textContent = finished ? 'Practice complete.' : `Step ${step + 1} of ${steps.length}. ${steps[step]}`;
+  back.disabled = step === 0;
+  advance.hidden = skip.hidden = finished;
+  advance.textContent = step === steps.length - 1 ? 'Finish' : 'Next';
+  feedback.hidden = !finished || activePractice === 'support';
+  stepText.focus();
+}
+guide.querySelector('#practice-help').onclick = () => {
+  guide.close();
+  document.querySelector('#help').click();
+};
+back.onclick = () => { step--; renderStep(); };
+advance.onclick = skip.onclick = () => { step++; renderStep(); };
+guide.querySelector('[data-stop]').onclick = () => guide.close();
+guide.querySelectorAll('[data-helpful]').forEach(button => button.onclick = () => {
+  const name = activePractice === 'grounding' ? 'Grounding' : 'Thought exercises';
+  profileUpdater.observe(session, name + (button.dataset.helpful === 'yes' ? ' helps me' : ' does not help me'));
+  guide.close();
+});
+Object.entries(exercises).forEach(([key, exercise]) => {
   const card = document.createElement('article'); card.className = 'exercise-card';
   const heading = document.createElement('h2'); heading.textContent = exercise.title;
   const text = document.createElement('p'); text.textContent = exercise.text;
   const source = document.createElement('a'); source.href = exercise.source; source.textContent = exercise.label; source.target = '_blank'; source.rel = 'noopener noreferrer';
   const button = document.createElement('button'); button.textContent = 'Bring into my space ↗';
   button.addEventListener('click', () => { showView('chat'); addMessage(exercise.text, 'kindevra', exercise.source, exercise.label); });
-  card.append(heading, text, source, button); document.querySelector('#exercise-list').append(card);
+  const start = document.createElement('button');
+  start.textContent = 'Start guided practice';
+  start.onclick = () => {
+    activePractice = key;
+    step = 0;
+    guide.querySelector('h2').textContent = exercise.title;
+    guide.showModal();
+    renderStep();
+  };
+  card.append(heading, text, source, start, button); document.querySelector('#exercise-list').append(card);
 });
 reset();
 
