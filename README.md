@@ -1,4 +1,6 @@
-# Kindevra
+# Kindevra · Suggestion Variety
+
+In small-step mode, asking again about the same practice offers a choice to keep talking or take a break. A different topic or new explicit feedback can make a practice eligible again.
 
 A calm space for everyday mental wellness.
 

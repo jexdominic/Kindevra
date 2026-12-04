@@ -1,6 +1,15 @@
 import { adaptiveReply } from './session.js';
 import { preferenceSignal, preferredPractice, practiceDeclined, clearProfile } from './profile.js';
 import { needsBeliefSupport, beliefSupport } from './belief-support.js';
+const lastSuggestion = new WeakMap();
+function suggestPractice(session, practice) {
+  if (!session) return exercises[practice];
+  if (lastSuggestion.get(session) === practice) {
+    return { text: 'Would you like to keep talking, choose a different practice from the library, or take a break?' };
+  }
+  lastSuggestion.set(session, practice);
+  return exercises[practice];
+}
 export const urgentSupport = 'If you might act on thoughts of harming yourself or someone else, or you have already taken something harmful, contact local emergency services or go to the nearest emergency department now. If possible, ask a trusted person to stay with you and move away from anything you could use to hurt yourself. Kindevra cannot monitor your safety or contact help for you.';
 export const exercises = {
   grounding: {
@@ -123,8 +132,10 @@ export function replyTo(text, turn = 0, session = null) {
   if (needsBeliefSupport(text)) return { ...beliefSupport };
   if (session && /^(?:please )?forget (?:my )?practice preferences[.!]?$/i.test(text.trim())) {
     clearProfile(session);
+    lastSuggestion.delete(session);
     return { text: 'Practice preferences forgotten. Earlier messages, your check-in, support mode and any exercise pause remain. New practice feedback can set preferences again.' };
   }
+  if (session && preferenceSignal(text)) lastSuggestion.delete(session);
   if (session && preferenceSignal(text)) return {
     text: 'Thanks for telling me what fits. I’ll use that preference for suggestions during this visit. You can say “forget practice preferences” to reset these choices, or clear the conversation. Library practices remain available at any time.',
   };
@@ -147,11 +158,11 @@ export function replyTo(text, turn = 0, session = null) {
       : 'Thanks for clarifying. What would you like support with right now?' };
   if (session?.preference === 'listen' && !/\b(therap\w*|professional|depress\w*)\b/i.test(text)) return { ...adaptiveReply(session), modelEligible: true };
   if (/\b(anxi\w*|panic|stress\w*|overwhelm\w*)\b/i.test(text))
-    return session && practiceDeclined(session, 'grounding') ? adaptiveReply(session) : exercises.grounding;
+    return session && practiceDeclined(session, 'grounding') ? adaptiveReply(session) : suggestPractice(session, 'grounding');
   if (/\b(thought\w*|worr\w*|overthink\w*)\b/i.test(text))
-    return session && practiceDeclined(session, 'thoughts') ? adaptiveReply(session) : exercises.thoughts;
+    return session && practiceDeclined(session, 'thoughts') ? adaptiveReply(session) : suggestPractice(session, 'thoughts');
   if (/\b(therap\w*|professional|depress\w*)\b/i.test(text)) return exercises.support;
-  if (session?.preference === 'steps' && preferredPractice(session)) return exercises[preferredPractice(session)];
+  if (session?.preference === 'steps' && preferredPractice(session)) return suggestPractice(session, preferredPractice(session));
   if (session) return { ...adaptiveReply(session), modelEligible: true };
   const prompts = [
     'Thank you for putting that into words. What feels most important for you to talk about right now?',
