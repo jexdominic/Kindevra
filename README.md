@@ -1,4 +1,6 @@
-# Kindevra
+# Kindevra · Browser Checks
+
+Run npm ci, npx playwright install chromium, then npm run test:browser. Pull requests and pushes run the Node suite, response scenarios and browser checks at desktop and phone viewport sizes. Set BROWSER_CHANNEL=msedge to use installed Edge.
 
 A calm space for everyday mental wellness.
 
