@@ -1,8 +1,8 @@
-# Kindevra · Guided Practices
-
-Open Practice library and choose Start guided practice. Each card offers individual steps with Back, Next, Skip and Close. Grounding and thought practices accept optional feedback for this visit.
+# Kindevra
 
 A calm space for everyday mental wellness.
+
+Open Practice library to start a guided practice. Each step can be skipped, revisited, or closed. Grounding and thought practices accept optional feedback for this visit.
 
 ## Run
 
@@ -13,6 +13,8 @@ node server.mjs
 ```
 
 Open http://127.0.0.1:4173. Run checks with `node --test`.
+
+Run npm ci, npx playwright install chromium, then npm run test:browser for the desktop and phone browser checks. Set BROWSER_CHANNEL=msedge to use installed Edge.
 
 ## Version 0.3.0
 
