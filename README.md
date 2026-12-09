@@ -1,6 +1,6 @@
-# Kindevra · Suggestion Variety
+# Kindevra · Browser Checks
 
-In small-step mode, asking again about the same practice offers a choice to keep talking or take a break. A different topic or new explicit feedback can make a practice eligible again.
+Run npm ci, npx playwright install chromium, then npm run test:browser. Pull requests and pushes run the Node suite, response scenarios and browser checks at desktop and phone viewport sizes. Set BROWSER_CHANNEL=msedge to use installed Edge.
 
 A calm space for everyday mental wellness.
 
@@ -44,6 +44,8 @@ Run `node evaluation/run.mjs` for the broader scenario suite. Version 0.3.0 pass
 See [requirements and research](REQUIREMENTS.md). Optional check-ins now influence small-step replies; listen-first is the default. Simple first-person phrases can suggest a check-in, which must be accepted before it changes context. Check-in changes prompt clarification rather than a clinical interpretation. Forgetting active check-in context leaves earlier visible messages until Clear conversation is used.
 
 ## Visit-only practice personalization
+
+In small-step mode, when the same practice would be offered again, Kindevra offers a follow-up instead. Say “repeat the practice” to see the last suggested practice again. Clearing the conversation or forgetting practice preferences clears that choice.
 
 Explicit practice feedback now builds a private, visit-only preference profile
 in the background. It helps select later small-step suggestions and avoid
