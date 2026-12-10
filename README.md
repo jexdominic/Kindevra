@@ -45,6 +45,8 @@ See [requirements and research](REQUIREMENTS.md). Optional check-ins now influen
 
 ## Visit-only practice personalization
 
+In small-step mode, when the same practice would be offered again, Kindevra offers a follow-up instead. Say “repeat the practice” to see the last suggested practice again. Clearing the conversation or forgetting practice preferences clears that choice.
+
 Explicit practice feedback now builds a private, visit-only preference profile
 in the background. It helps select later small-step suggestions and avoid
 declined practices. No profile is displayed or uploaded; Clear conversation and
