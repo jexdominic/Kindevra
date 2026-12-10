@@ -62,4 +62,5 @@ Requests to stop an exercise pause automatic exercise suggestions for the curren
 See [change history](CHANGELOG.md) and [versioning policy](VERSIONING.md).
 
 ## Experimental local conversation
+Local replies use the current message and selected visit settings by default. Turn on conversation history to include exchanges from that point onward.
 English-first and Turkish local model replies are available by explicit choice. See [setup, privacy and limits](LOCAL_CONVERSATION.md) and [evaluation](evaluation/2026-11-01-local-conversation.md).

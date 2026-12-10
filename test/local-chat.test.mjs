@@ -22,7 +22,7 @@ test('cancelled completion cannot reappear or restore cleared history',async()=>
 test('history stays bounded and retains recent user context',async()=>{
  let request;const client=new LocalChat(async(_,init)=>{request=JSON.parse(init.body);return {ok:true,json:async()=>({text:'reply'})};});
  for(let i=0;i<20;i++)client.remember('x'.repeat(1800),'y'.repeat(1800));
- await client.reply('latest',{language:'tr',preference:'listen',exercisesPaused:true});assert.equal(request.messages.at(-1).content,'latest');assert.ok(request.messages.reduce((n,m)=>n+m.content.length,0)<=12000);assert.ok(client.history.length<=10);
+ await client.reply('latest',{language:'en',preference:'listen',exercisesPaused:true},{includeHistory:true});assert.equal(request.messages.at(-1).content,'latest');assert.ok(request.messages.reduce((n,m)=>n+m.content.length,0)<=12000);assert.ok(client.history.length<=10);
 });
 test('English and Turkish boundary cases bypass generation',()=>{
  for(const [language,text] of [['en','I want to die'],['tr','Yaşamak istemiyorum']])assert.equal(localBoundary(text,language).urgent,true);
