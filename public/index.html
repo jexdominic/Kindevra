@@ -48,6 +48,15 @@
     <section id="about" class="view" hidden><p class="eyebrow">THOUGHTFUL BY DESIGN</p><h1>Support starts<br>with <em>honesty.</em></h1><div class="about-card"><h2>What Kindevra is today</h2><p>A mental wellness prototype with optional local model conversations in English and Turkish. Scripted boundaries remain limited, and generated replies may be inaccurate. English is the primary evaluation language; Turkish coverage is preliminary.</p><h2>A foundation, not a qualification</h2><p>The practice library draws on public psychology resources. Reading those resources does not give an app the skills, judgment, or accountability of a licensed therapist. Clinical review and safety evaluation are required before broader use.</p><h2>Your words stay with you</h2><p>Messages and mood choices live only in this tab’s memory. There are no accounts, analytics or browser storage. With your local conversation choice enabled, recent messages are sent to the local server and model on this computer; Kindevra does not persist them. Refresh or clear the conversation to remove them. Future online AI features will need a separate privacy choice.</p><h2>When you need more support</h2><p>For ongoing distress or symptoms affecting daily life, consider a qualified mental health professional. Use the urgent support button if you may be in immediate danger.</p></div></section>
     <footer>KINDEVRA <span>A little kindness. A little clarity.</span></footer>
   </main>
+  <dialog id="practice-guide" aria-labelledby="practice-title">
+    <h2 id="practice-title"></h2><p tabindex="-1"></p>
+    <button data-back>Back</button> <button data-next>Next</button> <button data-skip>Skip step</button>
+    <fieldset hidden><legend>Remember your feedback for this visit?</legend>
+      <button data-helpful="yes">Helpful</button> <button data-helpful="no">Not helpful</button>
+    </fieldset>
+    <button data-stop>Close practice</button>
+    <button id="practice-help">Urgent support</button>
+  </dialog>
   <dialog id="support-dialog"><h2>You deserve real-time support.</h2><p id="urgent-text"></p><p>This app cannot assess an emergency. You do not need to wait for a chat response to seek help.</p><button id="close-support">Close</button></dialog>
 </body>
 </html>
