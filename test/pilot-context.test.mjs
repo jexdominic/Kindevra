@@ -8,7 +8,7 @@ test('single-turn replies omit history and are not remembered', async () => {
     return {ok:true, json:async () => ({text:'Response'})};
   });
   chat.remember('Earlier message','Earlier reply');
-  await chat.reply('Current message', {}, {includeHistory:false});
+  await chat.reply('Current message', {});
   assert.deepEqual(payload.messages,[{role:'user', content:'Current message'}]);
   assert.equal(chat.history.length,2);
 });

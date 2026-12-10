@@ -17,12 +17,22 @@ applyTheme();
 const localChat = new LocalChat();
 const consent = document.querySelector('#local-consent');
 const historyConsent = document.querySelector('#model-history');
-historyConsent.addEventListener('change', () => { cancelLocal(); localChat.clear(); });
+historyConsent.addEventListener('change', () => {
+  cancelLocal();
+  localChat.clear();
+  localStatus.textContent = historyConsent.checked ? 'History on for new exchanges.' : 'History off. Earlier exchanges cleared from model context.';
+});
 const language = document.querySelector('#reply-language');
 const localStatus = document.querySelector('#local-status');
 let sending = false; let requestVersion = 0;
 function cancelLocal() { requestVersion++; localChat.cancel(); sending=false; document.querySelector('.send').disabled=false; localStatus.textContent='Reply stopped.'; }
-consent.addEventListener('change',()=>{cancelLocal();localChat.clear();localStatus.textContent=consent.checked?'Local conversation enabled. No cloud provider.':'Scripted mode. Local conversation off.';});
+consent.addEventListener('change', () => {
+  cancelLocal();
+  localChat.clear();
+  historyConsent.checked = false;
+  historyConsent.disabled = !consent.checked;
+  localStatus.textContent = consent.checked ? 'Local conversation enabled. History off.' : 'Scripted mode. Local conversation off.';
+});
 language.addEventListener('change',()=>{cancelLocal();localChat.clear();localStatus.textContent='English selected. Enable local conversation to begin.';});
 document.querySelector('#stop-reply').addEventListener('click',cancelLocal);
 const messages = document.querySelector('#messages');
@@ -46,7 +56,10 @@ function addMessage(text, who = 'kindevra', source, label) {
   messages.append(article);
   article.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
-function reset() { localChat.clear(); cancelLocal(); localStatus.textContent=consent.checked?'Local conversation ready.':'Local conversation off. English is the default.';
+function reset() {
+  historyConsent.checked = false;
+  historyConsent.disabled = !consent.checked;
+  localChat.clear(); cancelLocal(); localStatus.textContent=consent.checked?'Local conversation ready.':'Local conversation off. English is the default.';
   profileUpdater.clear(session);
   messages.replaceChildren(); turn = 0;
   session = createSession(); pendingMood = null;

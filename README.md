@@ -1,6 +1,6 @@
-# Kindevra · Conversation Pilot
+# Kindevra · Browser Checks
 
-Enable local conversation to try single-message replies. Select Include earlier messages to give the local model conversation history from that point onward. Changing that choice clears model history. The existing model setup and response review apply.
+Run npm ci, npx playwright install chromium, then npm run test:browser. Pull requests and pushes run the Node suite, response scenarios and browser checks at desktop and phone viewport sizes. Set BROWSER_CHANNEL=msedge to use installed Edge.
 
 A calm space for everyday mental wellness.
 
@@ -45,6 +45,8 @@ See [requirements and research](REQUIREMENTS.md). Optional check-ins now influen
 
 ## Visit-only practice personalization
 
+In small-step mode, when the same practice would be offered again, Kindevra offers a follow-up instead. Say “repeat the practice” to see the last suggested practice again. Clearing the conversation or forgetting practice preferences clears that choice.
+
 Explicit practice feedback now builds a private, visit-only preference profile
 in the background. It helps select later small-step suggestions and avoid
 declined practices. No profile is displayed or uploaded; Clear conversation and
@@ -60,4 +62,5 @@ Requests to stop an exercise pause automatic exercise suggestions for the curren
 See [change history](CHANGELOG.md) and [versioning policy](VERSIONING.md).
 
 ## Experimental local conversation
+Local replies use the current message and selected visit settings by default. Turn on conversation history to include exchanges from that point onward.
 English-first and Turkish local model replies are available by explicit choice. See [setup, privacy and limits](LOCAL_CONVERSATION.md) and [evaluation](evaluation/2026-11-01-local-conversation.md).
